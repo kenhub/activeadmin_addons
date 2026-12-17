@@ -38,7 +38,9 @@ export function ransackSearch(search, currentData, settings) {
     const csrfToken = csrfTokenEl ? csrfTokenEl.getAttribute('content') : null;
 
     const queryString = parseObjectToQuery(finalQuery);
-    fetch(`${settings.url}?${queryString}`, {
+    // the url may already carry query params, e.g. a fixed filter
+    const separator = settings.url.includes('?') ? '&' : '?';
+    fetch(`${settings.url}${separator}${queryString}`, {
       method: 'GET',
       headers: {
         'X-CSRF-TOKEN': csrfToken,
