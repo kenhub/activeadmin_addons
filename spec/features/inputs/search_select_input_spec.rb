@@ -63,6 +63,23 @@ describe "Search Select Input", type: :feature do
     end
   end
 
+  context "with custom url that has query params" do
+    before do
+      register_form(Invoice, false) do |f|
+        f.input :category_id, as: :search_select,
+                              url: "/admin/categories?q[name_eq]=#{CGI.escape(@category1.name)}"
+      end
+
+      visit edit_admin_invoice_path(@invoice)
+    end
+
+    it "keeps the url's filter in the search", js: true do
+      fill_slimselect_input("Cat")
+      expect_slimselect_options_count_to_eq(1)
+      expect_slimselect_result_text_to_eq(1, @category1.name)
+    end
+  end
+
   context "with custom response_root" do
     before do
       register_form(Invoice, false) do |f|
